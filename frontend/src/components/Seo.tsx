@@ -7,6 +7,7 @@ const TITLES: Record<string, string> = {
   "/aksara": "Transliterasi Aksara Jawa — Boso Jawa AI",
   "/kawruh": "Kamus lan Korektor Unggah-Ungguh — Boso Jawa AI",
   "/paribasan": "Paribasan, Bebasan, lan Saloka — Boso Jawa AI",
+  "/sanskerta": "Kamus Bahasa Sanskerta — Boso Jawa AI",
   "/macapat": "Checker Tembang Macapat — Boso Jawa AI",
   "/ai": "Asisten AI Basa Jawa — Boso Jawa AI",
   "/sinau": "Sinau Basa Jawa — Boso Jawa AI",

@@ -157,3 +157,42 @@ export interface ModelsResponse {
   status: string;
   data: string[];
 }
+
+export interface SanskritItem {
+  id: number;
+  devanagari: string;
+  iast: string;
+  latin: string;
+  arti_indonesia: string;
+  serapan_jawa: string;
+  kategori: string;
+  kelas_kata: string;
+  akar_kata: string;
+  contoh_kalimat: string;
+}
+
+export interface SanskritSearchResponse {
+  status: string;
+  total: number;
+  page: number;
+  limit: number;
+  has_next: boolean;
+  data: SanskritItem[];
+}
+
+export interface SanskritCategoryItem {
+  name: string;
+  count: number;
+}
+
+export interface SanskritCategoriesResponse {
+  status: string;
+  total_entries: number;
+  categories: SanskritCategoryItem[];
+  word_classes: string[];
+}
+
+export interface SanskritDetailResponse {
+  status: string;
+  data: SanskritItem;
+}

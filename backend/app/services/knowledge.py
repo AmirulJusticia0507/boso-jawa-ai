@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.models.kawruh import KawruhBasa
 from app.models.paribasan import Paribasan
 from app.services.macapat_checker import PAUGERAN
+from app.services.sanskrit import SANSKRIT_CORPUS
 
 SYSTEM_PROMPT = """Kowe asisten ahli basa lan budaya Jawa.
 Gunakake sumber internal ing ngisor iki yen cocog karo pitakon.
@@ -218,6 +219,7 @@ def _vector(text: str) -> Counter[str]:
         "beskap": "pakaian_adat", "sarung": "pakaian_adat", "batik": "pakaian_adat",
         "arsitektur": "arsitektur", "joglo": "arsitektur", "limasan": "arsitektur",
         "pendhapa": "arsitektur", "keraton": "arsitektur", "candi": "arsitektur",
+        "sanskerta": "sanskerta", "sansekerta": "sanskerta", "devanagari": "sanskerta", "kawi": "sanskerta",
     }
     expanded = tokens + [concepts[token] for token in tokens if token in concepts]
     return Counter(expanded + [token[:5] for token in expanded if len(token) > 5])
@@ -231,6 +233,22 @@ def _cosine(query_vector: Counter[str], target: Counter[str]) -> float:
         sum(value * value for value in target.values())
     )
     return dot / magnitude if magnitude else 0.0
+
+
+def _sanskrit_sources() -> list[dict[str, str]]:
+    return [
+        {
+            "category": "sanskerta",
+            "title": f"Sanskerta: {entry.latin} ({entry.iast} / {entry.devanagari})",
+            "content": (
+                f"Arti: {entry.arti_indonesia}. "
+                f"Serapan Jawa/Kawi: {entry.serapan_jawa}. "
+                f"Kelas kata: {entry.kelas_kata}. Akar kata: {entry.akar_kata}. "
+                f"Contoh: {entry.contoh_kalimat}"
+            ),
+        }
+        for entry in SANSKRIT_CORPUS
+    ]
 
 
 def static_sources() -> list[dict[str, str]]:
@@ -250,6 +268,7 @@ def static_sources() -> list[dict[str, str]]:
         *PAKAIAN_ADAT,
         *ARSITEKTUR_JAWA,
         *_macapat_sources(),
+        *_sanskrit_sources(),
     ]
 
 

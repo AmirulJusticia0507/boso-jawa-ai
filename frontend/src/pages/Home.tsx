@@ -32,6 +32,12 @@ const MODULES = [
     desc: "Koleksi unèn-unèn Jawa: paribasan, bebasan, lan saloka.",
   },
   {
+    to: "/sanskerta",
+    aksara: "संस्कृतम्",
+    title: "Kamus Sanskerta",
+    desc: "Kosakata Sanskerta (Devanagari, IAST, dhātu) lan serapan Basa Jawa / Kawi.",
+  },
+  {
     to: "/macapat",
     aksara: "ꦩꦕꦥꦠ꧀",
     title: "Checker Macapat",

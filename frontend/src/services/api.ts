@@ -12,6 +12,9 @@ import type {
   MacapatCheckResponse,
   ModelsResponse,
   ParibasanListResponse,
+  SanskritCategoriesResponse,
+  SanskritDetailResponse,
+  SanskritSearchResponse,
   TransliterateRequest,
   TransliterateResponse,
 } from "../types/basa";
@@ -217,6 +220,35 @@ export function listParibasan(
   return request<ParibasanListResponse>(
     `/paribasan${qs ? `?${qs}` : ""}`,
   );
+}
+
+export function searchSanskerta(
+  opts: {
+    q?: string;
+    kategori?: string;
+    kelas_kata?: string;
+    limit?: number;
+    page?: number;
+  } = {},
+): Promise<SanskritSearchResponse> {
+  const params = new URLSearchParams();
+  if (opts.q) params.set("q", opts.q);
+  if (opts.kategori) params.set("kategori", opts.kategori);
+  if (opts.kelas_kata) params.set("kelas_kata", opts.kelas_kata);
+  params.set("limit", String(opts.limit ?? 12));
+  params.set("page", String(opts.page ?? 1));
+  const qs = params.toString();
+  return request<SanskritSearchResponse>(
+    `/sanskerta${qs ? `?${qs}` : ""}`,
+  );
+}
+
+export function getSanskertaCategories(): Promise<SanskritCategoriesResponse> {
+  return request<SanskritCategoriesResponse>("/sanskerta/categories");
+}
+
+export function getSanskertaDetail(id: number): Promise<SanskritDetailResponse> {
+  return request<SanskritDetailResponse>(`/sanskerta/${id}`);
 }
 
 export function checkMacapat(
